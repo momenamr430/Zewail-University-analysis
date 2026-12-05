@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive academic analytics dashboard for the DSAI 203 final project.">
+  <title>Zewail City | Academic Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+  <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">Z</div>
+      <div class="header-text">
+        <div class="eyebrow">ZEWAIL CITY  |  ACADEMIC INTELLIGENCE</div>
+        <h1>Academic Analytics</h1>
+        <p class="subtitle">Explore course registrations and academic outcomes across semesters.</p>
+      </div>
+      <div class="header-actions">
+        <span class="connection"><i></i><span id="connection-label">Connecting</span></span>
+        <button class="reset-button" id="reset-filters" type="button">Reset filters</button>
+      </div>
+    </header>
+
+    <section class="filters panel" aria-labelledby="filters-title">
+      <div class="section-heading filters-heading">
+        <div><div class="eyebrow">EXPLORE</div><h2 id="filters-title">Dashboard filters</h2></div>
+        <p id="selected-filters" class="selected-filters">All semesters  |  All departments  |  All course types</p>
+      </div>
+      <div class="filter-grid">
+        <label class="filter-control">Starting semester
+          <select id="semester-from"><option value="">All semesters</option></select>
+        </label>
+        <label class="filter-control">Ending semester
+          <select id="semester-to"><option value="">All semesters</option></select>
+        </label>
+        <label class="filter-control">Course type
+          <select id="course-type"><option value="">All course types</option></select>
+        </label>
+        <label class="filter-control">School
+          <select id="school"><option value="">All schools</option></select>
+        </label>
+        <label class="filter-control">Program
+          <select id="program"><option value="">All programs</option></select>
+        </label>
+      </div>
+      <fieldset class="department-filter">
+        <legend>Department</legend>
+        <div id="department-options" class="radio-list"><span class="muted">Loading departments...</span></div>
+      </fieldset>
+    </section>
+
+    <div id="dashboard-message" class="message" role="status" aria-live="polite"></div>
+
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi panel"><span class="kpi-label">TOTAL REGISTRATIONS</span><strong id="kpi-registrations">--</strong><small>Enrollment records in this selection</small></article>
+      <article class="kpi panel"><span class="kpi-label">TOTAL COURSES</span><strong id="kpi-courses">--</strong><small>Distinct courses represented</small></article>
+      <article class="kpi panel"><span class="kpi-label">WEIGHTED AVERAGE GRADE</span><strong id="kpi-grade">--</strong><small>Course-level grade on a 0-4 scale</small></article>
+      <article class="kpi panel"><span class="kpi-label">WEIGHTED PASSING PERCENTAGE</span><strong id="kpi-pass">--</strong><small>Weighted by course registrations</small></article>
+    </section>
+
+    <section class="charts-section" aria-labelledby="charts-title">
+      <div class="section-heading charts-heading">
+        <div><div class="eyebrow">ACADEMIC PERFORMANCE</div><h2 id="charts-title">Explore course outcomes</h2></div>
+        <span id="record-count" class="record-count"></span>
+      </div>
+      <div class="chart-grid">
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number warning">01</span><div><h3>Courses with the lowest pass rates</h3><p>Five courses with the smallest reported percentages</p></div></div>
+          <div id="chart-risk" class="chart-area rank-chart"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number blue">02</span><div><h3>Registrations and average grade</h3><p>Each point is one course; association does not imply cause</p></div></div>
+          <div class="axis-caption">Average Grade (0–4)</div>
+          <div id="chart-scatter" class="chart-area legend-chart"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number teal">03</span><div><h3>Registrations by department</h3><p>Course-type groups; select a department to filter the dashboard</p></div></div>
+          <div class="axis-caption">Registrations</div>
+          <div id="chart-departments" class="chart-area legend-chart department-chart"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number blue">04</span><div><h3>Top 10 courses by registrations</h3><p>Select a bar to see the course details</p></div></div>
+          <div id="chart-courses" class="chart-area rank-chart"></div>
+          <div id="course-detail" class="course-detail" aria-live="polite">Select a course bar to view details.</div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number teal">05</span><div><h3>Instructor overview</h3><p>Workload summary; it does not measure teaching effectiveness</p></div></div>
+          <label class="metric-select">Measure
+            <select id="instructor-metric"><option value="teaching_hours">Teaching hours</option><option value="registrations">Registrations</option></select>
+          </label>
+          <div id="chart-instructors" class="chart-area instructor-chart"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number blue">06</span><div><h3>Average grade across semesters</h3><p>Registration-weighted course grade over time</p></div></div>
+          <div class="axis-caption">Weighted Average Grade</div>
+          <div id="chart-semester-grade" class="chart-area"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number teal">07</span><div><h3>Passing percentage across semesters</h3><p>Registration-weighted course pass percentage</p></div></div>
+          <div class="axis-caption">Weighted Passing Percentage (%)</div>
+          <div id="chart-semester-pass" class="chart-area"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number teal">08</span><div><h3>Overall passing percentage</h3><p>Weighted result for the current selection</p></div></div>
+          <div id="progress-value" class="progress-value" aria-live="polite">--</div>
+          <div id="chart-progress" class="chart-area"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number blue">09</span><div><h3>Registration share by department</h3><p>Share of selected course registrations</p></div></div>
+          <div id="chart-share" class="chart-area"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number teal">10</span><div><h3>Weighted passing percentage by department</h3><p>Select a bar to filter by department</p></div></div>
+          <div id="chart-department-pass" class="chart-area"></div>
+        </article>
+        <article class="chart-card panel">
+          <div class="chart-title"><span class="chart-number blue">11</span><div><h3>Course type distribution</h3><p>Number of course performance records by type</p></div></div>
+          <div id="chart-types" class="chart-area"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer>DSAI 203  |  Educational simulation, not official Zewail records; school and program assignments are simulated. Registrations are counts, not unique students; grades use a 0-4 course scale; hours are teaching hours.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+ZEWAIL CITY ACADEMIC ANALYTICS DASHBOARD
+DSAI 203 FINAL PROJECT
+
+1. Install Python 3.10 or newer from python.org if Python is not already installed.
+2. Open Command Prompt or PowerShell in the Zewail_Dashboard folder.
+3. Install Flask once by running: python -m pip install Flask
+4. Start the dashboard by running: python app.py
+5. Open http://127.0.0.1:8000/ in a web browser.
+6. Stop the server by pressing Ctrl+C in the command window.
+
+The supplied SQLite database is already populated. Keep zewail_university.db beside app.py. The amCharts 5 charts are loaded from the amCharts CDN, so an internet connection is needed to display charts.
+
+Optional deployment settings: set PORT to the hosting service's port. Set DATABASE_PATH if the database is stored elsewhere. The API and page are ready to run on a Python WSGI hosting service; no remote deployment has been performed.
+
+DATA NOTE
+The dataset is an educational simulation and is not official Zewail City academic data. School/program allocations are simulated. Student Count means registrations, not unique students. Average Grade is course-level on a 0-4 scale. Course Hours are teaching hours. Weighted averages use registrations as weights.
